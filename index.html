@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isapre Sin Vueltas · Revisa gratis cuánto pagas de más en tu isapre</title>
+<meta name="description" content="Comparamos tu plan con todas las isapres, en vivo y con pantalla compartida. Asesoría gratis, 100% online, en todo Chile.">
+<meta property="og:title" content="¿Cuánto está pagando de más tu familia en la isapre?">
+<meta property="og:description" content="Comparamos tu plan con todas las isapres, en vivo y con pantalla compartida. Asesoría gratis.">
+<meta property="og:image" content="img/constanza.jpg">
+<meta name="theme-color" content="#4A2F34">
+<!-- En revisión: quitar esta línea cuando la landing salga en anuncios -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/constanza.webp" type="image/webp">
+
+<!-- ============ CONFIGURACIÓN (editar aquí) ============ -->
+<script>
+  window.ISV_CONFIG = {
+    // WhatsApp de Felipe, formato internacional sin "+" ni espacios (Chile: 569XXXXXXXX)
+    whatsapp: "56900000000",
+    // Opcional: URL de Google Apps Script / Make / Zapier que recibe el lead (POST JSON). Vacío = no se envía.
+    webhook: "",
+    // Píxel de Meta de la cuenta de Isapre Sin Vueltas
+    pixelId: "3438854369627883"
+  };
+</script>
+
+<!-- Meta Pixel -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  if (window.ISV_CONFIG.pixelId) { fbq('init', window.ISV_CONFIG.pixelId); fbq('track', 'PageView'); }
+</script>
+
+<style>
+:root{
+  --bg:#FBF7F6;
+  --surface:#FFFFFF;
+  --ink:#2A1A1D;
+  --ink-2:#4D3B3F;
+  --mute:#6E5D61;
+  --line:#EEDFE2;
+  --primary:#4A2F34;      /* ciruela (referencia del reel) */
+  --primary-2:#6B4249;
+  --primary-soft:#FBE9ED;
+  --accent:#FCC8D3;       /* rosa (referencia del reel) */
+  --accent-2:#F8B2C2;
+  --accent-soft:#FDE7EC;
+  --danger:#B42318;
+  --ok:#137A4B;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 1px 2px rgba(42,26,29,.06), 0 8px 28px rgba(42,26,29,.08);
+  --shadow-lg:0 2px 4px rgba(42,26,29,.06), 0 24px 60px rgba(42,26,29,.14);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(251,247,246,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--primary);display:grid;place-items:center}
+.logo small{display:block;font-weight:600;font-size:11px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;transition:transform .15s var(--ease),background .2s,box-shadow .2s;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent);color:var(--primary);box-shadow:0 6px 18px rgba(74,47,52,.18)}
+.btn-accent:hover{background:var(--accent-2)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-2)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink-2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn svg{flex:none}
+
+/* ---------- Hero ---------- */
+.hero{padding:28px 0 56px;position:relative;overflow:hidden}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--primary);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;letter-spacing:.01em}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(19,122,75,.18)}
+.hero h1{font-size:clamp(34px,7.4vw,60px);font-weight:800;margin:18px 0 16px}
+.hero h1 .hl{white-space:nowrap;background:var(--primary);color:var(--accent);padding:0 .14em .04em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--ink-2);max-width:34ch}
+.checks{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--ink)}
+.checks svg{flex:none;margin-top:3px;color:var(--ok)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-note{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+
+.photo{position:relative;max-width:460px;margin-inline:auto;width:100%}
+.photo-frame{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#6f7475;box-shadow:var(--shadow-lg)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.photo::before{content:"";position:absolute;inset:-18px -18px auto auto;width:62%;height:62%;border-radius:28px;background:var(--accent-soft);z-index:-1}
+.float{position:absolute;background:var(--surface);border-radius:16px;box-shadow:var(--shadow-lg);padding:12px 14px;display:flex;gap:12px;align-items:center}
+.float-case{left:-12px;bottom:28px;max-width:250px}
+.float-case .ic{width:40px;height:40px;border-radius:12px;background:var(--primary-soft);display:grid;place-items:center;color:var(--primary);flex:none}
+.float-case b{display:block;font-size:20px;line-height:1.1;color:var(--ok)}
+.float-case span{font-size:13px;color:var(--mute);line-height:1.3;display:block}
+.float-name{right:-8px;top:24px;padding:6px 11px;display:block;border-radius:999px;line-height:1.25;white-space:nowrap}
+.float-name b{font-size:13px}
+.float-name span{font-size:13px;color:var(--mute)}
+
+/* ---------- Trust strip ---------- */
+.strip{background:var(--primary);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:26px 0}
+.stat b{display:block;font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+.stat span{font-size:14px;color:#EBD3D8;line-height:1.35;display:block}
+
+/* ---------- Sections ---------- */
+section{scroll-margin-top:76px}
+.sec{padding:72px 0}
+.sec-head{max-width:640px;margin-bottom:36px}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-2)}
+.sec h2{font-size:clamp(28px,4.6vw,42px);font-weight:800;margin:10px 0 12px}
+.sec-head p{color:var(--ink-2);font-size:18px}
+
+/* ---------- Form ---------- */
+.form-sec{padding:64px 0;background:linear-gradient(180deg,var(--bg) 0%,#F6E9EC 100%)}
+.form-grid{display:grid;gap:32px;align-items:start}
+.form-aside h2{font-size:clamp(28px,4.6vw,40px);font-weight:800;margin:10px 0 14px}
+.form-aside p{color:var(--ink-2)}
+.reqs{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.reqs h3{font-size:15px;margin-bottom:10px}
+.reqs ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px;color:var(--ink-2)}
+.reqs li{display:flex;gap:10px}
+.reqs svg{flex:none;margin-top:4px;color:var(--primary-2)}
+
+.card{background:var(--surface);border-radius:24px;box-shadow:var(--shadow-lg);padding:24px;border:1px solid var(--line)}
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.bar{flex:1;height:8px;border-radius:99px;background:#F1E4E7;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--primary-2);border-radius:99px;transition:width .35s var(--ease)}
+.step-count{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.step{display:none;border:0;margin:0;padding:0;min-width:0}
+.step.active{display:block;animation:in .28s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step legend{font-size:clamp(21px,3.2vw,25px);font-weight:800;letter-spacing:-.015em;line-height:1.2;padding:0;margin-bottom:6px}
+.step .hint{font-size:15px;color:var(--mute);margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:flex;align-items:center;gap:14px;min-height:58px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font-weight:600;transition:border-color .15s,background .15s,transform .12s;background:#fff}
+.opt label:hover{border-color:#D9BCC3;background:#FDF8F9}
+.opt label:active{transform:scale(.99)}
+.opt .radio{width:22px;height:22px;border-radius:50%;border:2px solid #C9B3B8;flex:none;display:grid;place-items:center;transition:border-color .15s}
+.opt .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--primary-2);transform:scale(0);transition:transform .15s var(--ease)}
+.opt input:checked + label{border-color:var(--primary-2);background:var(--primary-soft)}
+.opt input:checked + label .radio{border-color:var(--primary-2)}
+.opt input:checked + label .radio::after{transform:scale(1)}
+.opt input:focus-visible + label{outline:3px solid var(--accent);outline-offset:2px}
+.opt small{display:block;font-weight:500;color:var(--mute);font-size:13.5px;line-height:1.3}
+.opts.two{grid-template-columns:1fr 1fr}
+
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.field .req{color:var(--danger)}
+.field input[type=text],.field input[type=tel]{width:100%;min-height:54px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:17px;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+.field input:focus{outline:none;border-color:var(--primary-2);box-shadow:0 0 0 4px rgba(107,66,73,.16)}
+.field.invalid input{border-color:var(--danger)}
+.tel{display:flex;gap:8px}
+.tel .pre{display:flex;align-items:center;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;font-weight:700;background:#F8F0F1;color:var(--ink-2)}
+.help{font-size:13.5px;color:var(--mute);margin-top:6px}
+.err{font-size:14px;color:var(--danger);margin-top:6px;display:none;font-weight:600}
+.field.invalid .err,.consent.invalid .err{display:block}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin:6px 0 4px;line-height:1.45}
+.consent input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--primary-2);flex:none;cursor:pointer}
+.consent-wrap .err{margin-left:34px}
+
+.nav{display:flex;gap:10px;margin-top:22px}
+.nav .btn{flex:1}
+.nav .back{flex:0 0 auto;min-width:56px;padding:0 18px}
+.secure{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--mute);margin-top:14px}
+
+.endcard{text-align:center;padding:6px 4px}
+.endcard .badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:4px auto 16px}
+.endcard.ok .badge{background:#DDF3E7;color:var(--ok)}
+.endcard.no .badge{background:var(--accent-soft);color:var(--primary)}
+.endcard h3{font-size:24px;margin-bottom:10px}
+.endcard p{color:var(--ink-2);margin-bottom:18px}
+.endcard .btn{width:100%}
+.endcard .small{font-size:14px;color:var(--mute);margin-top:12px}
+.spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(42,26,29,.25);border-top-color:var(--ink);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Cómo funciona ---------- */
+.steps3{display:grid;gap:16px;counter-reset:s}
+.s3{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+.s3 .n{width:44px;height:44px;border-radius:12px;background:var(--primary);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:16px}
+.s3 h3{font-size:20px;margin-bottom:8px}
+.s3 p{color:var(--ink-2);font-size:16px}
+.s3.feat{background:var(--primary);color:#fff;border-color:var(--primary)}
+.s3.feat p{color:#EBD3D8}
+.s3.feat .n{background:var(--accent);color:var(--ink)}
+.screen{margin-top:16px;background:#36222A;border-radius:12px;padding:12px;display:grid;gap:7px}
+.screen .row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.06);border-radius:8px;padding:8px 10px;font-size:13px;color:#EBD3D8}
+.screen .row b{color:#fff;font-weight:700}
+.screen .row.best{background:rgba(252,200,211,.16);outline:1.5px solid var(--accent)}
+.screen .row.best b{color:var(--accent)}
+
+/* ---------- Casos ---------- */
+.cases{display:grid;gap:16px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+.case-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-weight:800;display:grid;place-items:center;font-size:18px}
+.case-top b{display:block;font-size:17px}
+.case-top span{font-size:14px;color:var(--mute)}
+.compare{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#F8F0F1;border-radius:14px;padding:14px;margin-bottom:14px}
+.compare div{text-align:center}
+.compare small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.compare .before{font-size:22px;font-weight:800;color:var(--mute);text-decoration:line-through;text-decoration-thickness:2px}
+.compare .after{font-size:22px;font-weight:800;color:var(--primary)}
+.compare svg{color:var(--mute)}
+.saving{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.saving b{font-size:26px;font-weight:800;color:var(--ok);letter-spacing:-.02em}
+.saving span{color:var(--ink-2);font-size:15px}
+.case p{color:var(--ink-2);font-size:15.5px;margin-top:10px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;background:var(--accent-soft);color:var(--primary);border-radius:999px;padding:4px 10px;margin-top:14px;align-self:flex-start}
+.disclaimer{font-size:13.5px;color:var(--mute);margin-top:18px}
+
+/* ---------- Diferencia ---------- */
+.vs{display:grid;gap:16px}
+.vs-col{border-radius:var(--radius);padding:24px;border:1px solid var(--line);background:var(--surface)}
+.vs-col.us{border:2px solid var(--primary-2);background:#FDF4F6}
+.vs-col h3{font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.vs-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vs-col li{display:flex;gap:10px;font-size:16px;color:var(--ink-2)}
+.vs-col li svg{flex:none;margin-top:4px}
+.vs-col.them li svg{color:#B5A3A7}
+.vs-col.us li svg{color:var(--ok)}
+
+/* ---------- Preexistencias ---------- */
+.pre-box{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:24px}
+.pre-box h2{font-size:clamp(26px,4vw,36px);font-weight:800;margin:8px 0 12px}
+.pre-box p{color:var(--ink-2)}
+.pre-list{display:grid;gap:10px}
+.pre-item{display:flex;gap:14px;align-items:flex-start;background:#F8F0F1;border-radius:14px;padding:14px 16px}
+.pre-item .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:#fff;color:var(--primary)}
+.pre-item b{display:block}
+.pre-item span{font-size:15px;color:var(--ink-2)}
+.source{font-size:13px;color:var(--mute);margin-top:6px}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:700;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{width:28px;height:28px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;flex:none;transition:transform .2s var(--ease)}
+.faq details[open] summary .pm{transform:rotate(45deg)}
+.faq .ans{padding:0 20px 18px;color:var(--ink-2)}
+
+/* ---------- CTA final ---------- */
+.final{background:var(--primary);color:#fff;border-radius:28px;padding:40px 28px;display:grid;gap:24px;align-items:center;position:relative;overflow:hidden}
+.final::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(252,200,211,.12);right:-120px;top:-140px}
+.final h2{font-size:clamp(28px,4.6vw,42px);font-weight:800}
+.final p{color:#EBD3D8;margin-top:10px}
+.final .who{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.final .who img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:3px solid var(--accent)}
+.final .who b{display:block}
+.final .who span{font-size:14px;color:#EBD3D8}
+
+/* ---------- Footer ---------- */
+footer{padding:40px 0 110px;font-size:14px;color:var(--mute)}
+footer .wrap{display:grid;gap:14px}
+footer a{color:var(--ink-2)}
+
+/* ---------- Sticky mobile CTA ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,246,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s var(--ease)}
+.sticky.show{transform:none}
+.sticky .btn{width:100%}
+
+/* ---------- Responsive ---------- */
+@media (min-width:640px){
+  .strip .wrap{grid-template-columns:repeat(4,1fr)}
+  .card{padding:32px}
+  .cases{grid-template-columns:repeat(2,1fr)}
+  .vs{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .hero{padding:48px 0 80px}
+  .hero-grid{grid-template-columns:1.1fr .9fr;gap:56px}
+  .form-grid{grid-template-columns:.9fr 1.1fr;gap:56px}
+  .form-aside{position:sticky;top:96px}
+  .steps3{grid-template-columns:repeat(3,1fr)}
+  .cases{grid-template-columns:repeat(3,1fr)}
+  .pre-box{grid-template-columns:1fr 1fr;padding:44px;gap:44px}
+  .final{grid-template-columns:1.4fr 1fr;padding:56px}
+  .sticky{display:none}
+  footer{padding-bottom:40px}
+  .sec{padding:96px 0}
+}
+@media (max-width:959px){
+  .hero{padding-top:16px}
+  .photo{order:-1;max-width:520px}
+  .photo-frame{aspect-ratio:5/4;border-radius:22px}
+  .photo-frame img{object-position:50% 16%}
+  .photo::before{display:none}
+  .hero h1{margin-top:14px}
+  .hero-grid{gap:22px}
+  .form-sec{padding:44px 0}
+  .form-grid{gap:12px}
+  .form-aside h2{margin:0}
+  .form-aside > p{margin-bottom:10px}
+  .form-aside .reqs{margin-top:10px}
+  .form-aside{display:contents}
+  .form-aside .reqs{order:2;margin-top:0}
+}
+@media (max-width:520px){
+  .logo small{display:none}
+  .logo{font-size:16px}
+  .logo-mark{width:30px;height:30px}
+  .top .btn{padding:0 14px;font-size:14px;white-space:nowrap}
+  .float-case{left:10px;bottom:10px;max-width:220px;padding:10px 12px}
+  .float-case b{font-size:17px}
+  .float-name{right:10px;top:10px;padding:5px 9px}
+  .checks li{font-size:16px}
+}
+@media (max-width:420px){
+  .opts.two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#revision">Saltar al formulario</a>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.1 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.7 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Isapre Sin Vueltas, inicio">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FCC8D3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12M12 6l6 6-6 6"/></svg>
+      </span>
+      <span>Isapre Sin Vueltas<small>Asesoría independiente</small></span>
+    </a>
+    <a class="btn btn-accent" href="#revision" data-cta="header">Revisar mi plan</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Asesoría gratis · 100% online · todo Chile</span>
+      <h1 id="h1">¿Cuánto está pagando <span class="hl">de más</span> tu familia en la isapre?</h1>
+      <p class="lead">Comparamos tu plan con <strong>todas las isapres</strong>, en vivo y con pantalla compartida. Tú ves cada número. Sin vueltas.</p>
+      <ul class="checks">
+        <li><svg width="20" height="20"><use href="#i-check"/></svg>Te mostramos todas las opciones, no 2 o 3 elegidas por nosotros</li>
+        <li><svg width="20" height="20"><use href="#i-check"/></svg>Buscamos mantener tu clínica preferente</li>
+        <li><svg width="20" height="20"><use href="#i-check"/></svg>Revisamos si ya tienes un seguro complementario por tu trabajo</li>
+      </ul>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#revision" data-cta="hero">Revisar mi plan gratis <svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <span class="hero-note"><svg width="18" height="18"><use href="#i-clock"/></svg>4 preguntas · menos de 1 minuto</span>
+      </div>
+    </div>
+
+    <div class="photo">
+      <div class="photo-frame">
+        <picture>
+          <source srcset="img/constanza.webp" type="image/webp">
+          <img src="img/constanza.jpg" width="960" height="1200" alt="Constanza, asesora de Isapre Sin Vueltas, sonriendo" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="float float-name">
+        <b>Constanza</b> <span>· Asesora</span>
+      </div>
+      <div class="float float-case" role="note" aria-label="Caso real: familia de cinco ahorra 4,93 UF al mes">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22"><use href="#i-trend"/></svg></span>
+        <div>
+          <b class="num">−4,93 UF/mes</b>
+          <span>Familia de 5, misma clínica. Caso real.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST STRIP ================= -->
+<div class="strip" role="region" aria-label="Datos de confianza">
+  <div class="wrap">
+    <div class="stat"><b>Todas</b><span>las isapres comparadas en tu reunión</span></div>
+    <div class="stat"><b class="num">27–37%</b><span>de ahorro mensual en nuestros casos recientes</span></div>
+    <div class="stat"><b class="num">$0</b><span>no pagas nada por la asesoría</span></div>
+    <div class="stat"><b class="num">15 min</b><span>de reunión online con pantalla compartida</span></div>
+  </div>
+</div>
+
+<!-- ================= FORM ================= -->
+<section class="form-sec" id="revision" aria-labelledby="form-title">
+  <div class="wrap form-grid">
+    <div class="form-aside">
+      <span class="kicker">Revisión gratuita</span>
+      <h2 id="form-title">Responde 4 preguntas y te decimos si vale la pena cambiarte</h2>
+      <p>Con tus respuestas llegamos a la reunión con la comparación lista. Si no te conviene cambiarte, te lo decimos igual.</p>
+      <div class="reqs">
+        <h3>Esta asesoría es para personas que:</h3>
+        <ul>
+          <li><svg width="18" height="18"><use href="#i-check-c"/></svg>Tienen hasta 54 años</li>
+          <li><svg width="18" height="18"><use href="#i-check-c"/></svg>Tienen renta imponible desde $1.500.000</li>
+          <li><svg width="18" height="18"><use href="#i-check-c"/></svg>Quieren cambiarse a otra isapre o pasar desde Fonasa</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="lead" novalidate autocomplete="off">
+        <div class="progress" aria-hidden="true">
+          <div class="bar"><i id="bar"></i></div>
+          <span class="step-count" id="count">Paso 1 de 5</span>
+        </div>
+        <p class="sr-status" id="sr" aria-live="polite" style="position:absolute;left:-9999px"></p>
+
+        <!-- 1 -->
+        <fieldset class="step active" data-step="1">
+          <legend>¿Qué buscas?</legend>
+          <p class="hint">Elige una opción.</p>
+          <div class="opts">
+            <div class="opt"><input type="radio" name="busca" id="b1" value="Cambiarme a otra isapre"><label for="b1"><span class="radio"></span>Cambiarme a otra isapre</label></div>
+            <div class="opt"><input type="radio" name="busca" id="b2" value="Pasar de Fonasa a isapre"><label for="b2"><span class="radio"></span>Pasar de Fonasa a isapre</label></div>
+            <div class="opt"><input type="radio" name="busca" id="b3" value="Cambiar de plan en mi misma isapre" data-stop="misma"><label for="b3"><span class="radio"></span><span>Cambiar de plan en mi misma isapre</span></label></div>
+          </div>
+        </fieldset>
+
+        <!-- 2 -->
+        <fieldset class="step" data-step="2">
+          <legend>¿Qué edad tienes?</legend>
+          <p class="hint">La edad de quien sería titular del plan.</p>
+          <div class="opts two">
+            <div class="opt"><input type="radio" name="edad" id="e1" value="Menos de 25"><label for="e1"><span class="radio"></span>Menos de 25</label></div>
+            <div class="opt"><input type="radio" name="edad" id="e2" value="25 a 39"><label for="e2"><span class="radio"></span>25 a 39</label></div>
+            <div class="opt"><input type="radio" name="edad" id="e3" value="40 a 54"><label for="e3"><span class="radio"></span>40 a 54</label></div>
+            <div class="opt"><input type="radio" name="edad" id="e4" value="55 o más" data-stop="edad"><label for="e4"><span class="radio"></span>55 o más</label></div>
+          </div>
+        </fieldset>
+
+        <!-- 3 -->
+        <fieldset class="step" data-step="3">
+          <legend>¿A quién incluirías en el plan?</legend>
+          <p class="hint">Los planes familiares son donde más se suele ahorrar.</p>
+          <div class="opts two">
+            <div class="opt"><input type="radio" name="grupo" id="g1" value="Solo yo"><label for="g1"><span class="radio"></span>Solo yo</label></div>
+            <div class="opt"><input type="radio" name="grupo" id="g2" value="Pareja"><label for="g2"><span class="radio"></span>Yo y mi pareja</label></div>
+            <div class="opt"><input type="radio" name="grupo" id="g3" value="Pareja + hijos"><label for="g3"><span class="radio"></span>Pareja + hijos</label></div>
+            <div class="opt"><input type="radio" name="grupo" id="g4" value="Yo + hijos"><label for="g4"><span class="radio"></span>Yo + hijos</label></div>
+          </div>
+        </fieldset>
+
+        <!-- 4 -->
+        <fieldset class="step" data-step="4">
+          <legend>¿Cómo trabajas y cuál es tu renta?</legend>
+          <p class="hint">Así sabemos qué planes puedes contratar.</p>
+          <div class="opts two" style="margin-bottom:18px">
+            <div class="opt"><input type="radio" name="trabajo" id="t1" value="Contrato"><label for="t1"><span class="radio"></span>Con contrato</label></div>
+            <div class="opt"><input type="radio" name="trabajo" id="t2" value="Boleta de honorarios"><label for="t2"><span class="radio"></span>Boleta de honorarios</label></div>
+            <div class="opt"><input type="radio" name="trabajo" id="t3" value="Dueño de empresa"><label for="t3"><span class="radio"></span>Dueño de empresa</label></div>
+            <div class="opt"><input type="radio" name="trabajo" id="t4" value="Funcionario público"><label for="t4"><span class="radio"></span>Funcionario público</label></div>
+          </div>
+          <p style="font-weight:800;margin-bottom:10px">¿Tu renta imponible es de $1.500.000 o más?</p>
+          <div class="opts">
+            <div class="opt"><input type="radio" name="renta" id="r1" value="Sí, $1.500.000 o más"><label for="r1"><span class="radio"></span>Sí, $1.500.000 o más</label></div>
+            <div class="opt"><input type="radio" name="renta" id="r3" value="No estoy seguro/a"><label for="r3"><span class="radio"></span>No estoy seguro/a</label></div>
+            <div class="opt"><input type="radio" name="renta" id="r2" value="Menos de $1.500.000" data-stop="renta"><label for="r2"><span class="radio"></span>Menos de $1.500.000</label></div>
+          </div>
+        </fieldset>
+
+        <!-- 5 -->
+        <fieldset class="step" data-step="5">
+          <legend>¿Dónde te contactamos?</legend>
+          <p class="hint">Te escribimos por WhatsApp para coordinar la reunión. Sin spam.</p>
+          <div class="field" id="f-nombre">
+            <label for="nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="nombre" name="nombre" autocomplete="given-name" required aria-describedby="nombre-err">
+            <p class="err" id="nombre-err">Escribe tu nombre para saber cómo saludarte.</p>
+          </div>
+          <div class="field" id="f-tel">
+            <label for="tel">WhatsApp <span class="req" aria-hidden="true">*</span></label>
+            <div class="tel">
+              <span class="pre" aria-hidden="true">+56</span>
+              <input type="tel" id="tel" name="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9 1234 5678" required aria-describedby="tel-help tel-err">
+            </div>
+            <p class="help" id="tel-help">9 dígitos, empieza con 9.</p>
+            <p class="err" id="tel-err">Revisa el número: deben ser 9 dígitos y empezar con 9.</p>
+          </div>
+          <div class="consent-wrap" id="f-consent">
+            <label class="consent"><input type="checkbox" id="consent" name="consent" aria-describedby="consent-err"><span>Autorizo a Isapre Sin Vueltas a contactarme por WhatsApp o teléfono para esta asesoría, según la <a href="#privacidad">política de privacidad</a>.</span></label>
+            <p class="err" id="consent-err">Necesitamos tu autorización para poder contactarte.</p>
+          </div>
+        </fieldset>
+
+        <div class="nav" id="nav">
+          <button type="button" class="btn btn-ghost back" id="back" aria-label="Volver al paso anterior" hidden><svg width="20" height="20"><use href="#i-back"/></svg></button>
+          <button type="button" class="btn btn-primary" id="next" disabled>Siguiente <svg width="20" height="20"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="secure" id="secure"><svg width="15" height="15"><use href="#i-lock"/></svg>Tus datos solo se usan para esta asesoría.</p>
+
+        <!-- Finales -->
+        <div class="endcard ok" id="end-ok" hidden tabindex="-1">
+          <div class="badge"><svg width="32" height="32"><use href="#i-check"/></svg></div>
+          <h3>¡Listo, <span id="ok-name"></span>!</h3>
+          <p>Te escribimos por WhatsApp en horario hábil. Para que la reunión sea más rápida, ten a mano <strong>tu plan actual en PDF</strong> (si estás en isapre) y la edad de las personas que incluirías.</p>
+          <a class="btn btn-accent" id="wa-btn" href="#" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Escribir ahora por WhatsApp</a>
+          <p class="small">Opcional: si nos escribes ahora, avanzamos más rápido.</p>
+        </div>
+        <div class="endcard no" id="end-no" hidden tabindex="-1">
+          <div class="badge"><svg width="30" height="30"><use href="#i-alert"/></svg></div>
+          <h3 id="no-title">Gracias por escribirnos</h3>
+          <p id="no-text"></p>
+          <button type="button" class="btn btn-ghost" id="restart">Volver a responder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÓMO FUNCIONA ================= -->
+<section class="sec" id="como" aria-labelledby="como-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Cómo funciona</span>
+      <h2 id="como-t">Te mostramos la pantalla. Tú decides.</h2>
+      <p>La mayoría de los asesores te muestra 2 o 3 planes que eligieron antes. Nosotros comparamos todas las isapres contigo, en vivo.</p>
+    </div>
+    <div class="steps3">
+      <article class="s3">
+        <div class="n">1</div>
+        <h3>Respondes 4 preguntas</h3>
+        <p>Toma menos de un minuto. Con eso sabemos si podemos ayudarte.</p>
+      </article>
+      <article class="s3 feat">
+        <div class="n">2</div>
+        <h3>Reunión de 15 minutos</h3>
+        <p>Online, con pantalla compartida. Ves tu plan actual al lado de todas las opciones.</p>
+        <div class="screen" aria-hidden="true">
+          <div class="row"><span>Tu plan actual</span><b class="num">16,43 UF</b></div>
+          <div class="row"><span>Opción A · misma clínica</span><b class="num">13,20 UF</b></div>
+          <div class="row best"><span>Opción B · misma clínica</span><b class="num">11,50 UF</b></div>
+          <div class="row"><span>Opción C</span><b class="num">12,10 UF</b></div>
+        </div>
+      </article>
+      <article class="s3">
+        <div class="n">3</div>
+        <h3>Tú eliges</h3>
+        <p>Si te conviene cambiarte, te acompañamos en todo el trámite. Si no, te lo decimos. Para ti la asesoría no tiene costo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASOS ================= -->
+<section class="sec" id="casos" style="padding-top:0" aria-labelledby="casos-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Casos reales</span>
+      <h2 id="casos-t">Lo que encontramos al revisar</h2>
+      <p>Tres familias que nos mandaron su plan este año. Valores en UF por mes.</p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <div class="case-top"><span class="avatar" aria-hidden="true">J</span><div><b>Javier, 40</b><span>Pareja + 3 hijos de 2, 3 y 6 años</span></div></div>
+        <div class="compare">
+          <div><small>Antes</small><span class="before num">16,43</span></div>
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <div><small>Ahora</small><span class="after num">11,5</span></div>
+        </div>
+        <div class="saving"><b class="num">−4,93 UF</b><span>≈ $204.000 menos al mes</span></div>
+        <p>Mantuvo su clínica preferente. Son casi $2.450.000 al año para la familia.</p>
+        <span class="tag">−30%</span>
+      </article>
+      <article class="case">
+        <div class="case-top"><span class="avatar" aria-hidden="true">C</span><div><b>Catalina, 44</b><span>Con su hija de 5 años</span></div></div>
+        <div class="compare">
+          <div><small>Antes</small><span class="before num">10,99</span></div>
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <div><small>Ahora</small><span class="after num">8</span></div>
+        </div>
+        <div class="saving"><b class="num">−2,99 UF</b><span>≈ $124.000 menos al mes</span></div>
+        <p>Misma cobertura y misma clínica preferente. Cerca de $1.490.000 al año.</p>
+        <span class="tag">−27%</span>
+      </article>
+      <article class="case">
+        <div class="case-top"><span class="avatar" aria-hidden="true">C</span><div><b>Claudio, 43</b><span>Con sus hijos de 6 y 9 años</span></div></div>
+        <div class="compare">
+          <div><small>Antes</small><span class="before num">11</span></div>
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <div><small>Ahora</small><span class="after num">6,9</span></div>
+        </div>
+        <div class="saving"><b class="num">−4,1 UF</b><span>≈ $170.000 menos al mes</span></div>
+        <p>Tenía un seguro complementario por su trabajo que cubría gran parte de lo que pagaba en la isapre.</p>
+        <span class="tag">−37%</span>
+      </article>
+    </div>
+    <p class="disclaimer">Casos reales, nombres cambiados con autorización. El resultado depende de cada persona. Pesos calculados con la UF del 30-11-2026 ($41.440).</p>
+  </div>
+</section>
+
+<!-- ================= DIFERENCIA ================= -->
+<section class="sec" style="padding-top:0" aria-labelledby="dif-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Por qué sin vueltas</span>
+      <h2 id="dif-t">Una asesoría donde ves todo</h2>
+    </div>
+    <div class="vs">
+      <div class="vs-col them">
+        <h3>Lo habitual</h3>
+        <ul>
+          <li><svg width="18" height="18"><use href="#i-x"/></svg>Te muestran 2 o 3 planes ya elegidos</li>
+          <li><svg width="18" height="18"><use href="#i-x"/></svg>Te mandan un PDF y te llaman para cerrar</li>
+          <li><svg width="18" height="18"><use href="#i-x"/></svg>Nadie revisa tu seguro complementario</li>
+          <li><svg width="18" height="18"><use href="#i-x"/></svg>No sabes cómo queda tu caso en las otras isapres</li>
+        </ul>
+      </div>
+      <div class="vs-col us">
+        <h3>Isapre Sin Vueltas</h3>
+        <ul>
+          <li><svg width="18" height="18"><use href="#i-check-c"/></svg>Comparamos todas las isapres contigo</li>
+          <li><svg width="18" height="18"><use href="#i-check-c"/></svg>Pantalla compartida: ves cada número en vivo</li>
+          <li><svg width="18" height="18"><use href="#i-check-c"/></svg>Sumamos lo que ya cubre tu seguro complementario</li>
+          <li><svg width="18" height="18"><use href="#i-check-c"/></svg>Si no te conviene cambiarte, te lo decimos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PREEXISTENCIAS ================= -->
+<section class="sec" style="padding-top:0" aria-labelledby="pre-t">
+  <div class="wrap">
+    <div class="pre-box">
+      <div>
+        <span class="kicker">La duda más común</span>
+        <h2 id="pre-t">"Tengo una preexistencia, ¿me van a rechazar?"</h2>
+        <p>No es automático. La isapre evalúa tu declaración de salud, y cada isapre evalúa distinto. Por eso revisamos cómo queda tu caso en todas, no solo en una.</p>
+        <p class="source">Fuente: Superintendencia de Salud, declaración de salud y preexistencias.</p>
+      </div>
+      <div class="pre-list">
+        <div class="pre-item"><span class="ic" aria-hidden="true"><svg width="20" height="20"><use href="#i-check-c"/></svg></span><div><b>Puede aceptarte</b><span>sin restricciones.</span></div></div>
+        <div class="pre-item"><span class="ic" aria-hidden="true"><svg width="20" height="20"><use href="#i-clock"/></svg></span><div><b>Puede aceptarte con restricción</b><span>de cobertura para la preexistencia declarada, por hasta 18 meses.</span></div></div>
+        <div class="pre-item"><span class="ic" aria-hidden="true"><svg width="20" height="20"><use href="#i-x"/></svg></span><div><b>Puede rechazarte</b><span>y otra isapre puede evaluarte distinto.</span></div></div>
+        <div class="pre-item"><span class="ic" aria-hidden="true"><svg width="20" height="20"><use href="#i-doc"/></svg></span><div><b>Declara todo</b><span>Si no declaras una preexistencia, la isapre puede negarte la cobertura.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" style="padding-top:0" id="faq" aria-labelledby="faq-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Preguntas frecuentes</span>
+      <h2 id="faq-t">Antes de agendar</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>¿Cuánto cuesta la asesoría?<span class="pm" aria-hidden="true"><svg width="16" height="16"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">Para ti, nada. No pagas por la reunión ni por el trámite de cambio.</div>
+      </details>
+      <details>
+        <summary>¿Puedo cambiarme si no he cumplido un año en mi isapre?<span class="pm" aria-hidden="true"><svg width="16" height="16"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">Por regla general hay que cumplir un año de contrato. Hay excepciones, por ejemplo cuando te llega la carta de alza de precio. En la reunión revisamos tu caso.</div>
+      </details>
+      <details>
+        <summary>¿Puedo mantener mi clínica?<span class="pm" aria-hidden="true"><svg width="16" height="16"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">Es lo primero que buscamos. En la comparación filtramos los planes que mantienen tu clínica preferente y te mostramos cuánto cambia el precio.</div>
+      </details>
+      <details>
+        <summary>¿Qué necesito para la reunión?<span class="pm" aria-hidden="true"><svg width="16" height="16"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">Tu plan actual en PDF (si estás en isapre), tu última liquidación de sueldo y la edad de las personas que incluirías. Si tienes seguro complementario por tu trabajo, tráelo también.</div>
+      </details>
+      <details>
+        <summary>Quiero cambiar de plan dentro de mi misma isapre. ¿Me ayudan?<span class="pm" aria-hidden="true"><svg width="16" height="16"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">Ese trámite lo hace directamente tu isapre, así que no podemos ayudarte con eso. Sí podemos mostrarte cómo quedarías en las otras isapres.</div>
+      </details>
+      <details>
+        <summary>¿Es presencial?<span class="pm" aria-hidden="true"><svg width="16" height="16"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">No. Todo es online, con videollamada y pantalla compartida, para cualquier ciudad de Chile.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="sec" style="padding-top:0" aria-labelledby="final-t">
+  <div class="wrap">
+    <div class="final">
+      <div style="position:relative;z-index:1">
+        <h2 id="final-t">Antes de firmar otro año igual, revisa tu plan.</h2>
+        <p>Todas las isapres, pantalla compartida, sin vueltas.</p>
+      </div>
+      <div style="position:relative;z-index:1;display:grid;gap:18px">
+        <div class="who">
+          <img src="img/constanza.jpg" alt="" width="64" height="64" loading="lazy">
+          <div><b>Constanza</b><span>Te acompañamos de principio a fin</span></div>
+        </div>
+        <a class="btn btn-accent" href="#revision" data-cta="final">Revisar mi plan gratis <svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="font-size:16px">Isapre Sin Vueltas</div>
+    <p id="privacidad"><strong>Privacidad:</strong> usamos tus datos solo para contactarte por esta asesoría. No los vendemos ni los compartimos con terceros sin tu autorización. Puedes pedir que los eliminemos escribiéndonos por WhatsApp.</p>
+    <p>Isapre Sin Vueltas es una asesoría independiente. No somos una isapre. Los casos mostrados son reales, con nombres cambiados y autorización de sus protagonistas; el resultado depende de cada persona.</p>
+    <p>© <span id="y"></span> Isapre Sin Vueltas</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn btn-accent" href="#revision" data-cta="sticky">Revisar mi plan gratis <svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+</div>
+
+<script>
+(function(){
+  const CFG = window.ISV_CONFIG;
+  const form = document.getElementById('lead');
+  const steps = [...form.querySelectorAll('.step')];
+  const total = steps.length;
+  const bar = document.getElementById('bar');
+  const count = document.getElementById('count');
+  const sr = document.getElementById('sr');
+  const next = document.getElementById('next');
+  const back = document.getElementById('back');
+  const nav = document.getElementById('nav');
+  const secure = document.getElementById('secure');
+  const progress = form.querySelector('.progress');
+  let cur = 0;
+
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // UTM / fbclid para saber de qué anuncio viene
+  const qs = new URLSearchParams(location.search);
+  const origen = ['utm_source','utm_campaign','utm_content','utm_term','fbclid'].reduce((o,k)=>{ if(qs.get(k)) o[k]=qs.get(k); return o; },{});
+
+  function stepValid(i){
+    const s = steps[i];
+    const groups = [...new Set([...s.querySelectorAll('input[type=radio]')].map(r=>r.name))];
+    if (groups.length) return groups.every(n => form.querySelector(`input[name="${n}"]:checked`));
+    return true;
+  }
+  function render(){
+    steps.forEach((s,i)=>s.classList.toggle('active', i===cur));
+    const pct = Math.round((cur)/(total) * 100) + (cur===0?8:0);
+    bar.style.width = Math.max(pct, 8) + '%';
+    count.textContent = `Paso ${cur+1} de ${total}`;
+    sr.textContent = `Paso ${cur+1} de ${total}: ` + steps[cur].querySelector('legend').textContent;
+    back.hidden = cur===0;
+    const last = cur===total-1;
+    next.innerHTML = last
+      ? 'Quiero mi revisión gratis <svg width="20" height="20"><use href="#i-arrow"/></svg>'
+      : 'Siguiente <svg width="20" height="20"><use href="#i-arrow"/></svg>';
+    next.classList.toggle('btn-accent', last);
+    next.classList.toggle('btn-primary', !last);
+    next.disabled = last ? false : !stepValid(cur);
+  }
+  function stopFor(reason){
+    const t = {
+      misma: ['Ese trámite lo hace tu isapre', 'Cambiar de plan dentro de tu misma isapre se pide directamente a ella, así que no podemos ayudarte con eso. Si más adelante quieres ver cómo quedarías en otra isapre, aquí estaremos.'],
+      edad:  ['Por ahora no podemos ayudarte', 'Hoy nuestra asesoría es para personas de hasta 54 años. ¡Gracias por escribirnos!'],
+      renta: ['Por ahora no podemos ayudarte', 'Los planes con los que trabajamos piden una renta imponible desde $1.500.000. Si tu situación cambia, vuelve a escribirnos.']
+    }[reason];
+    document.getElementById('no-title').textContent = t[0];
+    document.getElementById('no-text').textContent = t[1];
+    showEnd('end-no');
+    if (window.fbq) fbq('trackCustom','LeadNoCalifica',{motivo:reason});
+  }
+  function showEnd(id){
+    steps.forEach(s=>s.classList.remove('active'));
+    nav.hidden = true; secure.hidden = true; progress.hidden = true;
+    const el = document.getElementById(id);
+    el.hidden = false; el.focus({preventScroll:true});
+    form.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto':'smooth', block:'start'});
+  }
+
+  // Selección de opción: valida y avanza sola en pasos de una sola pregunta
+  form.addEventListener('change', e=>{
+    const r = e.target;
+    if (r.type !== 'radio') return;
+    if (r.dataset.stop){ setTimeout(()=>stopFor(r.dataset.stop), 220); return; }
+    next.disabled = !stepValid(cur);
+    const groups = new Set([...steps[cur].querySelectorAll('input[type=radio]')].map(x=>x.name));
+    if (groups.size === 1 && cur < total-1) setTimeout(()=>{ if(stepValid(cur)){ cur++; render(); focusStep(); } }, 260);
+    if (cur === 3 && stepValid(3)) setTimeout(()=>{ cur++; render(); focusStep(); }, 260);
+  });
+  function focusStep(){
+    const f = steps[cur].querySelector('input:not([type=checkbox])');
+    if (f && f.type !== 'radio') f.focus({preventScroll:true});
+  }
+
+  back.addEventListener('click', ()=>{ if(cur>0){ cur--; render(); }});
+
+  // Validación de contacto (al salir del campo y al enviar)
+  const nombre = document.getElementById('nombre');
+  const tel = document.getElementById('tel');
+  const consent = document.getElementById('consent');
+  const telClean = () => tel.value.replace(/\D/g,'').replace(/^56/,'');
+  const checks = {
+    nombre: () => nombre.value.trim().length >= 2,
+    tel: () => /^9\d{8}$/.test(telClean()),
+    consent: () => consent.checked
+  };
+  const wrapOf = { nombre:'f-nombre', tel:'f-tel', consent:'f-consent' };
+  function mark(k){ const ok = checks[k](); const w=document.getElementById(wrapOf[k]); w.classList.toggle('invalid', !ok); (k==='consent'?consent:(k==='tel'?tel:nombre)).setAttribute('aria-invalid', String(!ok)); return ok; }
+  nombre.addEventListener('blur', ()=>{ if(nombre.value) mark('nombre'); });
+  tel.addEventListener('blur', ()=>{ if(tel.value) mark('tel'); });
+  tel.addEventListener('input', ()=>{ if(document.getElementById('f-tel').classList.contains('invalid')) mark('tel'); });
+  consent.addEventListener('change', ()=>mark('consent'));
+
+  next.addEventListener('click', async ()=>{
+    if (cur < total-1){ if(stepValid(cur)){ cur++; render(); focusStep(); } return; }
+    const bad = ['nombre','tel','consent'].filter(k=>!mark(k));
+    if (bad.length){ ({nombre,tel,consent})[bad[0]].focus(); return; }
+
+    const data = {
+      busca: form.busca.value, edad: form.edad.value, grupo: form.grupo.value,
+      trabajo: form.trabajo.value, renta: form.renta.value,
+      nombre: nombre.value.trim(), whatsapp: '+56' + telClean(),
+      origen, pagina: location.href.split('?')[0], fecha: new Date().toISOString()
+    };
+
+    next.disabled = true;
+    next.innerHTML = '<span class="spinner" aria-hidden="true"></span> Enviando…';
+
+    if (CFG.webhook){
+      try{
+        await fetch(CFG.webhook, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data) });
+      }catch(err){ /* si falla, igual queda el botón de WhatsApp */ }
+    }
+    if (window.fbq) fbq('track','Lead',{content_name:'Revision isapre', grupo:data.grupo, edad:data.edad});
+
+    const msg = `Hola, soy ${data.nombre}. Quiero revisar mi plan de isapre.\n` +
+      `• Busco: ${data.busca}\n• Edad: ${data.edad}\n• Incluiría: ${data.grupo}\n• Trabajo: ${data.trabajo}\n• Renta: ${data.renta}`;
+    document.getElementById('wa-btn').href = `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    document.getElementById('wa-btn').addEventListener('click', ()=>{ if(window.fbq) fbq('track','Contact'); }, {once:true});
+    document.getElementById('ok-name').textContent = data.nombre.split(' ')[0];
+    showEnd('end-ok');
+  });
+
+  document.getElementById('restart').addEventListener('click', ()=>{
+    form.reset(); cur = 0;
+    document.getElementById('end-no').hidden = true;
+    nav.hidden = false; secure.hidden = false; progress.hidden = false;
+    render();
+  });
+
+  // Header con borde al hacer scroll + CTA fijo en móvil
+  const top = document.getElementById('top');
+  const sticky = document.getElementById('sticky');
+  const formSec = document.getElementById('revision');
+  let formVisible = false;
+  new IntersectionObserver(([e])=>{ formVisible = e.isIntersecting; update(); }, {threshold:0.05}).observe(formSec);
+  function update(){
+    top.classList.toggle('scrolled', scrollY > 8);
+    sticky.classList.toggle('show', scrollY > 500 && !formVisible);
+  }
+  addEventListener('scroll', update, {passive:true});
+
+  document.querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',()=>{ if(window.fbq) fbq('trackCustom','ClickCTA',{pos:a.dataset.cta}); }));
+
+  render(); update();
+})();
+</script>
+</body>
+</html>
